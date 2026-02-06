@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parent Connect Desk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Global Theme */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0d47a1, #1565c0, #26c6da);
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+      color: #e0f7fa;
+    }
+
+    .desk-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .desk-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #b2ebf2;
+    }
+
+    p, li {
+      color: #e3f2fd;
+      font-size: 1rem;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      height: 22px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, #4dd0e1, #29b6f6, #0d47a1);
+      width: 75%;
+      border-radius: 10px;
+    }
+
+    /* Table Style */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 12px;
+      text-align: left;
+      color: #fff;
+    }
+    th {
+      background: rgba(38, 198, 218, 0.3);
+    }
+
+    /* Notification Section */
+    .notification {
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .notif-warning { background: rgba(255, 193, 7, 0.2); border-left: 5px solid #ffca28; }
+    .notif-success { background: rgba(76, 175, 80, 0.2); border-left: 5px solid #66bb6a; }
+    .notif-danger { background: rgba(244, 67, 54, 0.2); border-left: 5px solid #ef5350; }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      margin-top: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: linear-gradient(to right, #00acc1, #0d47a1);
+      color: #fff;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: linear-gradient(to right, #4dd0e1, #1565c0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📩 Parent Connect Desk</h1>
+
+    <!-- Student Overview -->
+    <div class="desk-card">
+      <h3>👦 Student Overview</h3>
+      <p><strong>Name:</strong> Aarav Kumar</p>
+      <p><strong>Class:</strong> 8th Grade</p>
+      <p><strong>Attendance:</strong> 92%</p>
+      <div class="progress-container">
+        <div class="progress-fill" style="width: 75%;"></div>
+      </div>
+      <p><strong>Overall Progress:</strong> 75%</p>
+    </div>
+
+    <!-- Subject Wise Progress -->
+    <div class="desk-card">
+      <h3>📚 Subject Progress</h3>
+      <table>
+        <tr>
+          <th>Subject</th>
+          <th>Last Test Score</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Mathematics</td>
+          <td>85%</td>
+          <td>✅ Good</td>
+        </tr>
+        <tr>
+          <td>Science</td>
+          <td>70%</td>
+          <td>⚡ Needs Practice</td>
+        </tr>
+        <tr>
+          <td>English</td>
+          <td>65%</td>
+          <td>⚠ Improvement Needed</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Notifications -->
+    <div class="desk-card">
+      <h3>🔔 Notifications</h3>
+      <div class="notification notif-danger">
+        📢 Parent Alert: Aarav has missed 2 homework submissions this week.  
+      </div>
+      <div class="notification notif-success">
+        ✅ Aarav scored 85% in Mathematics Quiz yesterday.  
+      </div>
+      <div class="notification notif-warning">
+        ⚠ Attendance dropped below 90% last month.  
+      </div>
+      <a href="#" class="btn">Send SMS Report to Parents</a>
+    </div>
+  </div>
+</body>
+</html>
+ 

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offline Learning Desk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0d47a1, #1976d2, #29b6f6);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.3rem;
+      color: #e1f5fe;
+    }
+
+    .desk-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .desk-card:hover {
+      transform: translateY(-5px);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #b2ebf2;
+    }
+
+    .lesson {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px;
+      margin: 10px 0;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+    }
+
+    .btn {
+      background: linear-gradient(to right, #00acc1, #1565c0);
+      padding: 8px 16px;
+      border-radius: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: linear-gradient(to right, #4dd0e1, #0d47a1);
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      height: 18px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, #4dd0e1, #29b6f6, #0d47a1);
+      width: 50%;
+      border-radius: 10px;
+    }
+
+    /* Language Switcher */
+    .language {
+      text-align: right;
+      margin-bottom: 15px;
+    }
+    select {
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+    }
+
+    /* Notes Section */
+    textarea {
+      width: 100%;
+      height: 150px;
+      border-radius: 8px;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      resize: none;
+      margin-top: 10px;
+    }
+    .save-btn {
+      margin-top: 12px;
+      background: linear-gradient(to right, #43a047, #1b5e20);
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .save-btn:hover {
+      background: linear-gradient(to right, #66bb6a, #2e7d32);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="language">
+      🌐 <select id="langSelect">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="pa">ਪੰਜਾਬੀ</option>
+      </select>
+    </div>
+
+    <h1 id="title">📥 Offline Learning Desk</h1>
+
+    <!-- PDF Downloads -->
+    <div class="desk-card">
+      <h3 id="pdf">📑 PDF Lessons</h3>
+      <div class="lesson">
+        <span>Mathematics - Algebra (PDF)</span>
+        <a href="#" class="btn">Download</a>
+      </div>
+      <div class="lesson">
+        <span>Science - Physics Notes (PDF)</span>
+        <a href="#" class="btn">Download</a>
+      </div>
+    </div>
+
+    <!-- Video Downloads -->
+    <div class="desk-card">
+      <h3 id="video">🎥 Video Lessons</h3>
+      <div class="lesson">
+        <span>Biology - Photosynthesis (Video)</span>
+        <a href="#" class="btn">Download</a>
+      </div>
+      <div class="lesson">
+        <span>Math - Geometry Basics (Video)</span>
+        <a href="#" class="btn">Download</a>
+      </div>
+    </div>
+
+    <!-- Audio Downloads -->
+    <div class="desk-card">
+      <h3 id="audio">🎧 Audio Lessons</h3>
+      <div class="lesson">
+        <span>English - Grammar Basics (Audio)</span>
+        <a href="#" class="btn">Download</a>
+      </div>
+      <div class="lesson">
+        <span>History - Important Dates (Audio)</span>
+        <a href="#" class="btn">Download</a>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="desk-card">
+      <h3 id="progress">📊 Learning Progress</h3>
+      <p>Lessons Completed: 3 / 6</p>
+      <div class="progress-container">
+        <div class="progress-fill" style="width: 50%;"></div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="desk-card">
+      <h3 id="notesTitle">📝 My Notes</h3>
+      <textarea id="notesInput" placeholder="Write your notes here..."></textarea>
+      <button class="save-btn" onclick="saveNotes()">Save Notes</button>
+      <p id="status" style="color:#c8e6c9; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    // Language Switcher
+    const translations = {
+      en: { title: "📥 Offline Learning Desk", pdf: "📑 PDF Lessons", video: "🎥 Video Lessons", audio: "🎧 Audio Lessons", progress: "📊 Learning Progress", notes: "📝 My Notes" },
+      hi: { title: "📥 ऑफलाइन लर्निंग डेस्क", pdf: "📑 पीडीऍफ़ पाठ", video: "🎥 वीडियो पाठ", audio: "🎧 ऑडियो पाठ", progress: "📊 सीखने की प्रगति", notes: "📝 मेरे नोट्स" },
+      pa: { title: "📥 ਆਫਲਾਈਨ ਲਰਨਿੰਗ ਡੈਸਕ", pdf: "📑 ਪੀਡੀਐਫ ਪਾਠ", video: "🎥 ਵੀਡੀਓ ਪਾਠ", audio: "🎧 ਆਡੀਓ ਪਾਠ", progress: "📊 ਸਿੱਖਣ ਦੀ ਤਰੱਕੀ", notes: "📝 ਮੇਰੇ ਨੋਟਸ" }
+    };
+
+    document.getElementById("langSelect").addEventListener("change", function() {
+      let lang = this.value;
+      document.getElementById("title").textContent = translations[lang].title;
+      document.getElementById("pdf").textContent = translations[lang].pdf;
+      document.getElementById("video").textContent = translations[lang].video;
+      document.getElementById("audio").textContent = translations[lang].audio;
+      document.getElementById("progress").textContent = translations[lang].progress;
+      document.getElementById("notesTitle").textContent = translations[lang].notes;
+    });
+
+    // Notes Save to Local Storage
+    const notesInput = document.getElementById("notesInput");
+    const status = document.getElementById("status");
+
+    // Load saved notes
+    window.onload = () => {
+      const savedNotes = localStorage.getItem("studentNotes");
+      if (savedNotes) {
+        notesInput.value = savedNotes;
+      }
+    };
+
+    function saveNotes() {
+      localStorage.setItem("studentNotes", notesInput.value);
+      status.textContent = "✅ Notes saved offline!";
+      setTimeout(() => { status.textContent = ""; }, 2000);
+    }
+  </script>
+</body>
+</html>

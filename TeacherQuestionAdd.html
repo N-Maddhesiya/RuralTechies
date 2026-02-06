@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="title">Welcome</title>
+</head>
+<body>
+    <h1 data-i18n="greeting">Welcome to our website!</h1>
+    <p data-i18n="description">This is a simple multilingual site.</p>
+
+    <select id="language-selector">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+    </select>
+
+    <script src="https://unpkg.com/i18next@23.0.1/dist/umd/i18next.min.js"></script>
+    <script src="https://unpkg.com/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://unpkg.com/jquery-i18next@1.4.0/dist/umd/jquery-i18next.min.js"></script>
+
+    <script>
+        const resources = {
+            en: {
+                translation: {
+                    title: "Welcome",
+                    greeting: "Welcome to our website!",
+                    description: "This is a simple multilingual site."
+                }
+            },
+            es: {
+                translation: {
+                    title: "Bienvenido",
+                    greeting: "¡Bienvenido a nuestro sitio web!",
+                    description: "Este es un sitio web multilingüe simple."
+                }
+            }
+        };
+
+        i18next.init({
+            lng: 'en',
+            debug: true,
+            resources
+        }, function(err, t) {
+            updateContent();
+        });
+
+        function updateContent() {
+            document.querySelector('title').innerText = i18next.t('title');
+            document.querySelector('[data-i18n="greeting"]').innerText = i18next.t('greeting');
+            document.querySelector('[data-i18n="description"]').innerText = i18next.t('description');
+        }
+
+        document.getElementById('language-selector').addEventListener('change', function() {
+            i18next.changeLanguage(this.value, updateContent);
+        });
+    </script>
+</body>
+</html>

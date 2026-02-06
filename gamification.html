@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gamification Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364); /* bluish gradient */
+      color: #ffffff;
+    }
+
+    .dashboard {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      color: #bbdefb;
+      text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* Glass Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #90caf9;
+    }
+
+    /* XP Progress */
+    .xp-container {
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      height: 24px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(to right, #ff9800, #ef6c00);
+      width: 0;
+      border-radius: 12px;
+      transition: width 1.2s ease-in-out;
+    }
+
+    /* Badge Gallery */
+    .badge-gallery {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-gallery img {
+      width: 70px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+    .badge-gallery img:hover {
+      transform: scale(1.15);
+    }
+
+    /* Challenges */
+    .challenge {
+      background: rgba(156, 39, 176, 0.2); /* light purple */
+      padding: 12px;
+      margin-bottom: 10px;
+      border-left: 5px solid #ba68c8;
+      border-radius: 8px;
+      color: #f3e5f5;
+    }
+
+    /* Leaderboard */
+    .leaderboard li {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e3f2fd;
+    }
+    .leaderboard img {
+      width: 36px;
+      border-radius: 50%;
+      border: 2px solid #64b5f6;
+    }
+
+    /* Avatar */
+    .avatar-editor img {
+      width: 80px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.3s ease, border 0.3s ease;
+    }
+    .avatar-editor img.selected {
+      border-color: #ff9800;
+      transform: scale(1.1);
+    }
+
+    /* Subject Progress */
+    .subject {
+      margin-bottom: 12px;
+      color: #e3f2fd;
+    }
+    .subject-bar {
+      height: 16px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.2);
+      overflow: hidden;
+    }
+    .subject-fill {
+      height: 100%;
+      transition: width 1.2s ease-in-out;
+    }
+    .math { background: linear-gradient(to right, #4caf50, #2e7d32); }
+    .science { background: linear-gradient(to right, #29b6f6, #0288d1); }
+    .english { background: linear-gradient(to right, #ab47bc, #6a1b9a); }
+
+    /* Rewards */
+    .rewards {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .reward {
+      background: rgba(255,255,255,0.15);
+      padding: 12px;
+      border-radius: 12px;
+      width: 140px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .reward:hover {
+      transform: scale(1.08);
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Motivational Quote */
+    .quote {
+      font-style: italic;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #bbdefb;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h2>🎮 Gamification Dashboard</h2>
+
+    <!-- XP Progress -->
+    <div class="card">
+      <h3>XP Progress</h3>
+      <div class="xp-container">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+      <p>Level: <span id="levelDisplay">2</span></p>
+      <p>XP: <span id="xpDisplay">120</span> / 200</p>
+      <p style="color:#ffb74d; font-weight:bold;">🔥 Streak: 5 days</p>
+    </div>
+
+    <!-- Badges -->
+    <div class="card">
+      <h3>🏅 Growth Badges</h3>
+      <div class="badge-gallery">
+        <img src="https://via.placeholder.com/70?text=Starter" alt="Starter">
+        <img src="https://via.placeholder.com/70?text=Attendance" alt="Attendance">
+        <img src="https://via.placeholder.com/70?text=Quiz" alt="Quiz Master">
+        <img src="https://via.placeholder.com/70?text=Helper" alt="Helper">
+      </div>
+    </div>
+
+    <!-- Challenges -->
+    <div class="card">
+      <h3>🔥 Daily Challenges</h3>
+      <div class="challenge"><strong>Submit today's assignment 📄</strong><br><small>Deadline: 5:00 PM</small></div>
+      <div class="challenge"><strong>Watch a tutorial video 🎥</strong><br><small>Deadline: 6:00 PM</small></div>
+      <div class="challenge"><strong>Complete 2 quizzes 📝</strong><br><small>Deadline: 8:00 PM</small></div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="card">
+      <h3>🏆 Top Learners</h3>
+      <ul class="leaderboard">
+        <li><img src="https://via.placeholder.com/36?text=A"> Aarav – 300 XP</li>
+        <li><img src="https://via.placeholder.com/36?text=I"> Ishita – 250 XP</li>
+        <li><img src="https://via.placeholder.com/36?text=S"> Satish – 220 XP</li>
+      </ul>
+    </div>
+
+    <!-- Avatar -->
+    <div class="card">
+      <h3>👤 Customize Your Avatar</h3>
+      <div class="avatar-editor">
+        <img src="https://via.placeholder.com/80?text=👦" onclick="selectAvatar(this)">
+        <img src="https://via.placeholder.com/80?text=👧" onclick="selectAvatar(this)">
+        <img src="https://via.placeholder.com/80?text=🧑" onclick="selectAvatar(this)">
+      </div>
+    </div>
+
+    <!-- Subject Progress -->
+    <div class="card">
+      <h3>📚 Subject Progress</h3>
+      <div class="subject">Math
+        <div class="subject-bar"><div class="subject-fill math" style="width: 70%;"></div></div>
+      </div>
+      <div class="subject">Science
+        <div class="subject-bar"><div class="subject-fill science" style="width: 55%;"></div></div>
+      </div>
+      <div class="subject">English
+        <div class="subject-bar"><div class="subject-fill english" style="width: 80%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Rewards -->
+    <div class="card">
+      <h3>🎁 Rewards Store</h3>
+      <div class="rewards">
+        <div class="reward">🎨 New Theme <br> 100 XP</div>
+        <div class="reward">🎶 Music Pack <br> 80 XP</div>
+        <div class="reward">⭐ Special Badge <br> 150 XP</div>
+      </div>
+    </div>
+
+    <!-- Motivational Quote -->
+    <div class="card quote" id="quoteBox">
+      “Learning never exhausts the mind.” – Leonardo da Vinci
+    </div>
+  </div>
+
+  <script>
+    // Animate XP Fill
+    const xp = 120;
+    const level = 2;
+    const percent = Math.min((xp / (level * 100)) * 100, 100);
+    setTimeout(() => {
+      document.getElementById('xpFill').style.width = percent + "%";
+    }, 500);
+
+    document.getElementById('xpDisplay').textContent = xp;
+    document.getElementById('levelDisplay').textContent = level;
+
+    // Avatar Selection
+    function selectAvatar(img) {
+      document.querySelectorAll('.avatar-editor img').forEach(i => i.classList.remove('selected'));
+      img.classList.add('selected');
+    }
+
+    // Random Quote
+    const quotes = [
+      "“Learning never exhausts the mind.” – Leonardo da Vinci",
+      "“The expert in anything was once a beginner.” – Helen Hayes",
+      "“Education is the most powerful weapon.” – Nelson Mandela",
+      "“The future belongs to those who learn more skills.” – Robert Greene"
+    ];
+    document.getElementById('quoteBox').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+  </script>
+</body>
+</html>
+ 

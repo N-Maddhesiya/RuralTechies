@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section Test - RuralTechies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5f5;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --gray: #6c757d;
+            --text: #333;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --game-bg: linear-gradient(135deg, #4a6fa5 0%, #166088 100%);
+            --test-bg: #f0f8ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--test-bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: rgba(74, 111, 165, 0.9);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+            color: #ffd166;
+            text-shadow: 0 0 5px rgba(255, 209, 102, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd166;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .login-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            margin-left: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 180px);
+            padding: 2rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .page-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .lecture-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+        }
+
+        /* Test Interface */
+        .test-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .test-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .test-timer {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .question-container {
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-item:hover {
+            border-color: var(--accent);
+            background: #f8fcff;
+        }
+
+        .option-item.selected {
+            border-color: var(--accent);
+            background: #e8f4ff;
+        }
+
+        .option-marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-marker {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        .test-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--secondary);
+        }
+
+        .nav-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+        }
+
+        .submit-test-btn {
+            background: var(--success);
+        }
+
+        .submit-test-btn:hover {
+            background: #218838;
+        }
+
+        /* Results Section */
+        .results-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .results-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .summary-card.correct {
+            background: #e8f5e9;
+            color: var(--success);
+        }
+
+        .summary-card.incorrect {
+            background: #ffebee;
+            color: var(--danger);
+        }
+
+        .summary-card.unanswered {
+            background: #f5f5f5;
+            color: var(--gray);
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .review-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .retry-btn {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .test-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .test-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+            
+            .results-actions {
+                flex-direction: column;
+            }
+            
+            .lecture-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RuralTechies</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active">Student Dashboard</a></li>
+                <li><a href="#">My Courses</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Section Test: Introduction to Photosynthesis</h1>
+                <p>Test your understanding of the lecture material</p>
+                <div class="lecture-info">
+                    <div class="info-item">
+                        <i class="fas fa-book"></i>
+                        <span>Biology 101: Plant Sciences</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Lecture Date: October 15, 2023</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Instructor: Dr. Jane Smith</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Interface -->
+            <div class="test-container" id="test-container">
+                <div class="test-header">
+                    <div class="test-title">Section Test: Photosynthesis</div>
+                    <div class="test-timer" id="test-timer">15:00</div>
+                </div>
+
+                <div class="question-container" id="question-container">
+                    <!-- Questions will be inserted here -->
+                </div>
+
+                <div class="test-navigation">
+                    <button class="nav-btn" id="prev-btn" disabled>Previous</button>
+                    <button class="nav-btn" id="next-btn">Next</button>
+                    <button class="nav-btn submit-test-btn" id="submit-btn" style="display: none;">Submit Test</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-container" id="results-container">
+                <div class="results-header">
+                    <h2>Test Results</h2>
+                    <div class="results-score" id="results-score">0/5</div>
+                    <p id="results-message">Check your performance below.</p>
+                </div>
+
+                <div class="results-summary">
+                    <div class="summary-card correct">
+                        <h3>Correct Answers</h3>
+                        <div class="summary-value" id="correct-answers">0</div>
+                        <p>Well done!</p>
+                    </div>
+                    <div class="summary-card incorrect">
+                        <h3>Incorrect Answers</h3>
+                        <div class="summary-value" id="incorrect-answers">0</div>
+                        <p>Need improvement</p>
+                    </div>
+                    <div class="summary-card unanswered">
+                        <h3>Unanswered</h3>
+                        <div class="summary-value" id="unanswered">0</div>
+                        <p>Complete all questions next time</p>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="action-btn review-btn" id="review-btn">Review Answers</button>
+                    <button class="action-btn retry-btn" id="retry-btn">Retry Test</button>
+                    <button class="action-btn back-btn" id="back-btn">Back to Lecture</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuralTechies</h3>
+                    <p>Digital learning platform for rural students with offline access and multilingual support.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@ruraltechies.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RuralTechies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Test questions specific to the lecture section
+        const sectionTestQuestions = [
+            {
+                question: "What is the primary purpose of photosynthesis in plants?",
+                options: [
+                    "To absorb water from the soil",
+                    "To convert sunlight into chemical energy",
+                    "To release oxygen into the atmosphere",
+                    "To produce flowers for reproduction"
+                ],
+                answer: 1,
+                explanation: "Photosynthesis primarily converts sunlight into chemical energy (glucose) that plants use for growth and metabolism."
+            },
+            {
+                question: "Which of these is a reactant in the photosynthesis process?",
+                options: [
+                    "Oxygen",
+                    "Glucose",
+                    "Carbon dioxide",
+                    "Nitrogen"
+                ],
+                answer: 2,
+                explanation: "Carbon dioxide (CO₂) is one of the key reactants in photosynthesis, along with water and light energy."
+            },
+            {
+                question: "In which part of the plant cell does photosynthesis occur?",
+                options: [
+                    "Mitochondria",
+                    "Nucleus",
+                    "Chloroplast",
+                    "Cell wall"
+                ],
+                answer: 2,
+                explanation: "Photosynthesis occurs in the chloroplasts, which contain chlorophyll that captures light energy."
+            },
+            {
+                question: "What is the primary product of photosynthesis?",
+                options: [
+                    "Oxygen",
+                    "Carbon dioxide",
+                    "Glucose",
+                    "Water"
+                ],
+                answer: 2,
+                explanation: "The primary product of photosynthesis is glucose (C₆H₁₂O₆), which plants use as an energy source."
+            },
+            {
+                question: "Which factor is NOT required for photosynthesis to occur?",
+                options: [
+                    "Sunlight",
+                    "Chlorophyll",
+                    "Oxygen",
+                    "Water"
+                ],
+                answer: 2,
+                explanation: "Oxygen is a product of photosynthesis, not a requirement. The process requires sunlight, chlorophyll, water, and carbon dioxide."
+            }
+        ];
+
+        // DOM Elements
+        const testContainerEl = document.getElementById('test-container');
+        const resultsContainerEl = document.getElementById('results-container');
+        const testTimerEl = document.getElementById('test-timer');
+        const questionContainerEl = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultsScoreEl = document.getElementById('results-score');
+        const correctAnswersEl = document.getElementById('correct-answers');
+        const incorrectAnswersEl = document.getElementById('incorrect-answers');
+        const unansweredEl = document.getElementById('unanswered');
+        const resultsMessageEl = document.getElementById('results-message');
+        const reviewBtn = document.getElementById('review-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        const backBtn = document.getElementById('back-btn');
+
+        // Test state variables
+        let userAnswers = [];
+        let currentQuestionIndex = 0;
+        let timerInterval = null;
+        let timeLeft = 15 * 60; // 15 minutes in seconds
+
+        // Initialize the test
+        function initTest() {
+            userAnswers = new Array(sectionTestQuestions.length).fill(null);
+            
+            // Start the timer
+            startTimer();
+            
+            // Show first question
+            currentQuestionIndex = 0;
+            showQuestion();
+            updateNavigationButtons();
+        }
+
+        // Start the timer
+        function startTimer() {
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Update timer immediately
+            updateTimerDisplay();
+            
+            // Set interval to update timer every second
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                // If time is up, submit the test
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            testTimerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Change color when time is running out
+            if (timeLeft < 60) {
+                testTimerEl.style.background = 'var(--danger)';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            const question = sectionTestQuestions[currentQuestionIndex];
+            
+            // Create question HTML
+            questionContainerEl.innerHTML = `
+                <div class="question-number">Question ${currentQuestionIndex + 1} of ${sectionTestQuestions.length}</div>
+                <div class="question-text">${question.question}</div>
+                <div class="options-container">
+                    ${question.options.map((option, index) => `
+                        <div class="option-item ${userAnswers[currentQuestionIndex] === index ? 'selected' : ''}" data-index="${index}">
+                            <div class="option-marker">${String.fromCharCode(65 + index)}</div>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option-item').forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.option-item').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    option.classList.add('selected');
+                    
+                    // Store user's answer
+                    const selectedIndex = parseInt(option.getAttribute('data-index'));
+                    userAnswers[currentQuestionIndex] = selectedIndex;
+                    
+                    // Enable submit button if all questions are answered
+                    updateNavigationButtons();
+                });
+            });
+        }
+
+        // Update navigation buttons state
+        function updateNavigationButtons() {
+            // Previous button
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            // Next button
+            nextBtn.disabled = currentQuestionIndex === sectionTestQuestions.length - 1;
+            
+            // Show submit button on last question if answered
+            if (currentQuestionIndex === sectionTestQuestions.length - 1 && userAnswers[currentQuestionIndex] !== null) {
+                submitBtn.style.display = 'block';
+                nextBtn.style.display = 'none';
+            } else {
+                submitBtn.style.display = 'none';
+                nextBtn.style.display = 'block';
+            }
+        }
+
+        // Navigate to next question
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < sectionTestQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+                updateNavigationButtons();
+            }
+        });
+
+        // Navigate to previous question
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+                updateNavigationButtons();
+            }
+        });
+
+        // Submit the test
+        submitBtn.addEventListener('click', submitTest);
+
+        function submitTest() {
+            // Clear the timer
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let unansweredCount = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unansweredCount++;
+                } else if (answer === sectionTestQuestions[index].answer) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+            });
+            
+            // Display results
+            resultsScoreEl.textContent = `${correctCount}/${sectionTestQuestions.length}`;
+            correctAnswersEl.textContent = correctCount;
+            incorrectAnswersEl.textContent = incorrectCount;
+            unansweredEl.textContent = unansweredCount;
+            
+            // Set results message based on performance
+            const percentage = (correctCount / sectionTestQuestions.length) * 100;
+            if (percentage >= 80) {
+                resultsMessageEl.textContent = "Excellent! You have a strong understanding of this section.";
+            } else if (percentage >= 60) {
+                resultsMessageEl.textContent = "Good job! You understand the main concepts.";
+            } else if (percentage >= 40) {
+                resultsMessageEl.textContent = "You're getting there! Review the lecture materials again.";
+            } else {
+                resultsMessageEl.textContent = "You need to study this section more carefully.";
+            }
+            
+            // Show results, hide test
+            testContainerEl.style.display = 'none';
+            resultsContainerEl.style.display = 'block';
+        }
+
+        // Review answers
+        reviewBtn.addEventListener('click', () => {
+            alert("In a full implementation, this would show detailed answers with explanations.");
+        });
+
+        // Retry the test
+        retryBtn.addEventListener('click', () => {
+            testContainerEl.style.display = 'block';
+            resultsContainerEl.style.display = 'none';
+            initTest();
+        });
+
+        // Back to lecture
+        backBtn.addEventListener('click', () => {
+            alert("Redirecting back to the lecture page...");
+            // In a real implementation, this would redirect to the lecture page
+        });
+
+        // Initialize the test when page loads
+        window.addEventListener('load', initTest);
+    </script>
+</body>
+</html>

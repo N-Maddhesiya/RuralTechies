@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Upload - Teacher Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5f5;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --gray: #6c757d;
+            --text: #333;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* Teacher Dashboard Specific Styles */
+        .teacher-dashboard {
+            padding: 1.5rem 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .teacher-profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            border: 3px solid var(--primary);
+        }
+
+        .teacher-info h2 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .teacher-info p {
+            color: var(--gray);
+        }
+
+        .content-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        /* Assignment Upload Form */
+        .assignment-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 2rem;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Assignment Cards */
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .assignment-card {
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 1rem;
+            transition: var(--transition);
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .assignment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .assignment-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .assignment-date {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .assignment-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .assignment-subject {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .assignment-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .hide { display: none; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .assignments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .dashboard-header .btn {
+                margin-top: 1rem;
+            }
+            
+            .teacher-profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .teacher-avatar {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RuralTechies</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active">Teacher Dashboard</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="teacher-dashboard">
+                <!-- Teacher Profile Header -->
+                <div class="teacher-profile-header">
+                    <img src="https://ui-avatars.com/api/?name=Priya+Sharma&background=4a6fa5&color=fff" alt="Teacher Avatar" class="teacher-avatar">
+                    <div class="teacher-info">
+                        <h2>Mrs. Priya Sharma</h2>
+                        <p>Mathematics & Science Teacher | 5 Years Experience</p>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <h2>Assignment Management</h2>
+                    <button class="btn btn-primary" id="upload-toggle"><i class="fas fa-plus"></i> Create New Assignment</button>
+                </div>
+                
+                <!-- Assignment Upload Form -->
+                <div class="assignment-form" id="upload-section">
+                    <h3 class="section-title">Create New Assignment</h3>
+                    
+                    <form id="assignmentForm">
+                        <div class="form-group">
+                            <label for="assignment-title">Assignment Title</label>
+                            <input type="text" id="assignment-title" placeholder="Enter assignment title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignment-description">Description</label>
+                            <textarea id="assignment-description" placeholder="Provide detailed instructions for the assignment"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignment-subject">Subject</label>
+                            <select id="assignment-subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="math">Mathematics</option>
+                                <option value="science">Science</option>
+                                <option value="english">English</option>
+                                <option value="hindi">Hindi</option>
+                                <option value="punjabi">Punjabi</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignment-class">Class/Grade</label>
+                            <select id="assignment-class" required>
+                                <option value="">Select Class</option>
+                                <option value="6">Grade 6</option>
+                                <option value="7">Grade 7</option>
+                                <option value="8">Grade 8</option>
+                                <option value="9">Grade 9</option>
+                                <option value="10">Grade 10</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignment-deadline">Submission Deadline</label>
+                            <input type="datetime-local" id="assignment-deadline" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignment-marks">Total Marks</label>
+                            <input type="number" id="assignment-marks" placeholder="Enter total marks" min="1" required>
+                        </div>
+                        
+                        <div class="file-upload" id="assignment-upload-area">
+                            <i class="fas fa-file-upload"></i>
+                            <p>Click to upload assignment files or drag and drop</p>
+                            <p>PDF, DOC, DOCX, PPT, ZIP files (Max 25MB)</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="assignment-offline"> Make available for offline download
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success"><i class="fas fa-paper-plane"></i> Publish Assignment</button>
+                    </form>
+                </div>
+                
+                <!-- Active Assignments Section -->
+                <div class="content-section">
+                    <h3 class="section-title">Active Assignments</h3>
+                    
+                    <div class="assignments-grid">
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <div class="assignment-title">Algebra Basics</div>
+                                <div class="assignment-date">Due: Sep 20, 2023</div>
+                            </div>
+                            <div class="assignment-details">
+                                <span>Grade 8</span>
+                                <span class="assignment-subject">Mathematics</span>
+                            </div>
+                            <p>Solve the algebraic equations and show your work step by step.</p>
+                            <div class="assignment-actions">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <div class="assignment-title">Cell Biology</div>
+                                <div class="assignment-date">Due: Sep 18, 2023</div>
+                            </div>
+                            <div class="assignment-details">
+                                <span>Grade 7</span>
+                                <span class="assignment-subject">Science</span>
+                            </div>
+                            <p>Label the parts of a cell and explain their functions.</p>
+                            <div class="assignment-actions">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <div class="assignment-title">Fractions Practice</div>
+                                <div class="assignment-date">Due: Sep 15, 2023</div>
+                            </div>
+                            <div class="assignment-details">
+                                <span>Grade 6</span>
+                                <span class="assignment-subject">Mathematics</span>
+                            </div>
+                            <p>Complete the fraction operations and simplify your answers.</p>
+                            <div class="assignment-actions">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Assignments Section -->
+                <div class="content-section">
+                    <h3 class="section-title">Past Assignments</h3>
+                    
+                    <div class="assignments-grid">
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <div class="assignment-title">Geometry Basics</div>
+                                <div class="assignment-date">Completed: Sep 5, 2023</div>
+                            </div>
+                            <div class="assignment-details">
+                                <span>Grade 8</span>
+                                <span class="assignment-subject">Mathematics</span>
+                            </div>
+                            <p>Identify different geometric shapes and calculate their areas.</p>
+                            <div class="assignment-actions">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-chart-bar"></i> Results</button>
+                            </div>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <div class="assignment-title">Photosynthesis</div>
+                                <div class="assignment-date">Completed: Sep 3, 2023</div>
+                            </div>
+                            <div class="assignment-details">
+                                <span>Grade 7</span>
+                                <span class="assignment-subject">Science</span>
+                            </div>
+                            <p>Explain the process of photosynthesis with diagrams.</p>
+                            <div class="assignment-actions">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-chart-bar"></i> Results</button>
+                            </div>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <div class="assignment-title">Basic Arithmetic</div>
+                                <div class="assignment-date">Completed: Aug 28, 2023</div>
+                            </div>
+                            <div class="assignment-details">
+                                <span>Grade 6</span>
+                                <span class="assignment-subject">Mathematics</span>
+                            </div>
+                            <p>Practice problems for addition, subtraction, multiplication and division.</p>
+                            <div class="assignment-actions">
+                                <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-chart-bar"></i> Results</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuralTechies</h3>
+                    <p>Digital learning platform for rural students with offline access and multilingual support.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@ruraltechies.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RuralTechies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple functionality for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload interaction
+            const assignmentUploadArea = document.getElementById('assignment-upload-area');
+            
+            assignmentUploadArea.addEventListener('click', function() {
+                alert("Assignment file upload dialog would open here");
+            });
+            
+            // Toggle upload section
+            const uploadToggle = document.getElementById('upload-toggle');
+            const uploadSection = document.getElementById('upload-section');
+            
+            uploadToggle.addEventListener('click', function() {
+                if (uploadSection.style.display === 'none') {
+                    uploadSection.style.display = 'block';
+                    uploadToggle.innerHTML = '<i class="fas fa-minus"></i> Cancel';
+                } else {
+                    uploadSection.style.display = 'none';
+                    uploadToggle.innerHTML = '<i class="fas fa-plus"></i> Create New Assignment';
+                }
+            });
+            
+            // Form submission
+            const assignmentForm = document.getElementById('assignmentForm');
+            assignmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Assignment published successfully!');
+                assignmentForm.reset();
+                uploadSection.style.display = 'none';
+                uploadToggle.innerHTML = '<i class="fas fa-plus"></i> Create New Assignment';
+            });
+            
+            // Initially hide the upload section
+            uploadSection.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

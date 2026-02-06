@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Learning Quest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e3f2fd, #fce4ec);
+      margin: 0;
+      padding: 20px;
+    }
+    .dashboard {
+      max-width: 1000px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    h2 {
+      text-align: center;
+      color: #1a237e;
+      margin-bottom: 20px;
+    }
+    h3 {
+      color: #2c3e50;
+      border-left: 5px solid #42a5f5;
+      padding-left: 10px;
+      margin-top: 30px;
+    }
+
+    /* XP Section */
+    .xp-container {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .xp-bar {
+      width: 100%;
+      height: 24px;
+      background: #ecf0f1;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(to right, #00c853, #b2ff59);
+      transition: width 0.6s ease;
+    }
+
+    /* Badges */
+    .badge-gallery {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-gallery img {
+      width: 70px;
+      margin: 6px;
+      border-radius: 8px;
+      background: #f1f8e9;
+      padding: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .badge-gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Challenges */
+    .challenge-card {
+      background: linear-gradient(135deg, #f1f8e9, #dcedc8);
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 6px solid #8bc34a;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+      list-style: none;
+      padding: 0;
+    }
+    .leaderboard li {
+      background: #f3e5f5;
+      margin-bottom: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+    .leaderboard li:hover {
+      transform: translateX(5px);
+      background: #e1bee7;
+    }
+    .leaderboard img {
+      width: 32px;
+      border-radius: 50%;
+    }
+
+    /* Avatar Section */
+    .avatar-editor {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .avatar-editor img {
+      width: 80px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      background: #e3f2fd;
+      padding: 5px;
+    }
+    .avatar-editor img:hover {
+      transform: scale(1.1);
+    }
+    .avatar-editor img.selected {
+      border-color: #00c853;
+      transform: scale(1.15);
+      background: #c8e6c9;
+    }
+
+    /* Theme Unlock */
+    .theme-unlock {
+      background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+      padding: 15px;
+      border-left: 6px solid #00acc1;
+      margin-top: 25px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h2>🌟 Welcome, Student 👋</h2>
+
+    <!-- XP Progress -->
+    <section id="xp-section" class="xp-container">
+      <h3>XP Progress</h3>
+      <div class="xp-bar">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+      <p>Level: <span id="levelDisplay">{{ student.level }}</span></p>
+      <p style="color:#d32f2f;">XP Percent Raw: {{ xp_percent }}</p> 
+    </section>
+
+    <!-- Badges -->
+    <section id="badges-section">
+      <h3>🏆 Growth Badges</h3>
+      <div class="badge-gallery">
+        <img src="https://via.placeholder.com/70?text=Starter" alt="Starter">
+        <img src="https://via.placeholder.com/70?text=Attendance" alt="Attendance">
+        <img src="https://via.placeholder.com/70?text=Quiz+" alt="Quiz Master">
+      </div>
+    </section>
+
+    <!-- Challenges -->
+    <section id="challenges-section">
+      <h3>🔥 Daily Challenges</h3>
+      <div class="challenge-card">
+        <strong>Submit today's assignment 📄</strong><br>
+        <small>Deadline: 5:00 PM</small>
+      </div>
+      <div class="challenge-card">
+        <strong>Watch a tutorial video 🎥</strong><br>
+        <small>Deadline: 6:00 PM</small>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard-section">
+      <h3>🏅 Top Learners</h3>
+      <ul class="leaderboard">
+        <li><img src="https://via.placeholder.com/32?text=A"> Aarav – 300 XP</li>
+        <li><img src="https://via.placeholder.com/32?text=I"> Ishita – 250 XP</li>
+        <li><img src="https://via.placeholder.com/32?text=S"> Satish – 220 XP</li>
+      </ul>
+    </section>
+
+    <!-- Avatar Customization -->
+    <section id="avatar-section">
+      <h3>🎭 Customize Your Avatar</h3>
+      <div class="avatar-editor">
+        <img src="https://via.placeholder.com/80?text=👦" onclick="selectAvatar(this)">
+        <img src="https://via.placeholder.com/80?text=👧" onclick="selectAvatar(this)">
+        <img src="https://via.placeholder.com/80?text=🧑" onclick="selectAvatar(this)">
+      </div>
+    </section>
+
+    <!-- Theme Unlocks -->
+    <section class="theme-unlock">
+      <h4>🎨 Theme Unlocked!</h4>
+      <p>You’ve reached Level 2. New dashboard theme available in settings.</p>
+    </section>
+  </div>
+
+  <script>
+    // XP Fill Animation
+    const xp = 120;
+    const level = 2;
+    const percent = Math.min((xp / (level * 100)) * 100, 100);
+    document.getElementById('xpFill').style.width = percent + '%';
+
+    // Avatar Selection
+    function selectAvatar(img) {
+      document.querySelectorAll('.avatar-editor img').forEach(i => i.classList.remove('selected'));
+      img.classList.add('selected');
+    }
+  </script>
+</body>
+</html>
+ 

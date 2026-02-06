@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adaptive Learning - My Learning Quest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Global Theme */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0d47a1, #1976d2, #42a5f5);
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+      color: #e3f2fd;
+    }
+
+    /* Language Selector */
+    .lang-selector {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1565c0;
+      color: #fff;
+    }
+
+    /* Adaptive Cards */
+    .adaptive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .adaptive-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .adaptive-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+    }
+
+    .adaptive-card h3 {
+      margin-top: 0;
+      color: #bbdefb;
+    }
+
+    .adaptive-card p, .adaptive-card li {
+      color: #e3f2fd;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      height: 20px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, #64b5f6, #2196f3, #0d47a1);
+      width: 65%; /* Example value */
+      border-radius: 8px;
+    }
+
+    /* CTA Button */
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: linear-gradient(to right, #1976d2, #0d47a1);
+      color: #fff;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #42a5f5, #1565c0);
+    }
+
+    /* Desktop Feel */
+    .panel {
+      background: rgba(0,0,0,0.3);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Language Switcher -->
+    <div class="lang-selector">
+      <label for="language">🌐 </label>
+      <select id="language" onchange="switchLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="pa">ਪੰਜਾਬੀ</option>
+      </select>
+    </div>
+
+    <h1 id="title">Adaptive Learning Dashboard</h1>
+
+    <div class="adaptive-grid">
+      <!-- Personalized Path -->
+      <div class="adaptive-card">
+        <h3 id="personal-title">📘 Personalized Path</h3>
+        <p id="personal-text">Your lessons are tailored to your performance. Continue your journey where you left off.</p>
+        <div class="progress-container">
+          <div class="progress-fill"></div>
+        </div>
+        <p><strong id="progress-label">Current Progress:</strong> 65%</p>
+        <a href="#" class="btn" id="continue-btn">Continue Learning</a>
+      </div>
+
+      <!-- Recommended Challenges -->
+      <div class="adaptive-card">
+        <h3 id="challenge-title">⚡ Recommended Challenges</h3>
+        <p id="challenge-text">Based on your last quiz, here are some areas to practice:</p>
+        <ul>
+          <li id="ch1">Algebra Practice Set</li>
+          <li id="ch2">English Reading Comprehension</li>
+          <li id="ch3">Science: Energy Concepts</li>
+        </ul>
+        <a href="#" class="btn" id="start-btn">Start Challenge</a>
+      </div>
+
+      <!-- Performance Insights -->
+      <div class="adaptive-card">
+        <h3 id="insight-title">📊 Performance Insights</h3>
+        <p id="insight-text">You are strongest in <b>Mathematics</b> and need improvement in <b>English Vocabulary</b>.</p>
+        <p id="tip-text">AI-powered tips: <i>Review daily for 15 mins</i>.</p>
+        <a href="#" class="btn" id="report-btn">View Detailed Report</a>
+      </div>
+    </div>
+
+    <!-- Panel Section -->
+    <div class="panel">
+      <h3 id="milestone-title">🌟 Next Milestone</h3>
+      <p id="milestone-text">Reach 80% completion to unlock <b>Level 3: Advanced Learner</b> 🎉</p>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Adaptive Learning Dashboard",
+        personalTitle: "📘 Personalized Path",
+        personalText: "Your lessons are tailored to your performance. Continue your journey where you left off.",
+        progressLabel: "Current Progress:",
+        continueBtn: "Continue Learning",
+        challengeTitle: "⚡ Recommended Challenges",
+        challengeText: "Based on your last quiz, here are some areas to practice:",
+        ch1: "Algebra Practice Set",
+        ch2: "English Reading Comprehension",
+        ch3: "Science: Energy Concepts",
+        startBtn: "Start Challenge",
+        insightTitle: "📊 Performance Insights",
+        insightText: "You are strongest in Mathematics and need improvement in English Vocabulary.",
+        tipText: "AI-powered tips: Review daily for 15 mins.",
+        reportBtn: "View Detailed Report",
+        milestoneTitle: "🌟 Next Milestone",
+        milestoneText: "Reach 80% completion to unlock Level 3: Advanced Learner 🎉"
+      },
+      hi: {
+        title: "अनुकूली शिक्षा डैशबोर्ड",
+        personalTitle: "📘 व्यक्तिगत मार्ग",
+        personalText: "आपके पाठ आपके प्रदर्शन के अनुसार तैयार किए गए हैं। वहीं से जारी रखें जहाँ आपने छोड़ा था।",
+        progressLabel: "वर्तमान प्रगति:",
+        continueBtn: "पढ़ाई जारी रखें",
+        challengeTitle: "⚡ अनुशंसित चुनौतियाँ",
+        challengeText: "आपकी पिछली क्विज़ के आधार पर, यहाँ कुछ अभ्यास क्षेत्र हैं:",
+        ch1: "बीजगणित अभ्यास सेट",
+        ch2: "अंग्रेज़ी गद्य बोध",
+        ch3: "विज्ञान: ऊर्जा अवधारणाएँ",
+        startBtn: "चुनौती शुरू करें",
+        insightTitle: "📊 प्रदर्शन अंतर्दृष्टि",
+        insightText: "आप गणित में सबसे मजबूत हैं और अंग्रेज़ी शब्दावली में सुधार की आवश्यकता है।",
+        tipText: "AI सुझाव: प्रतिदिन 15 मिनट पुनरावलोकन करें।",
+        reportBtn: "विस्तृत रिपोर्ट देखें",
+        milestoneTitle: "🌟 अगला मील का पत्थर",
+        milestoneText: "80% पूर्णता प्राप्त करें और लेवल 3: एडवांस्ड लर्नर अनलॉक करें 🎉"
+      },
+      pa: {
+        title: "ਅਨੁਕੂਲ ਸਿਖਲਾਈ ਡੈਸ਼ਬੋਰਡ",
+        personalTitle: "📘 ਨਿੱਜੀ ਮਾਰਗ",
+        personalText: "ਤੁਹਾਡੇ ਪਾਠ ਤੁਹਾਡੇ ਪ੍ਰਦਰਸ਼ਨ ਅਨੁਸਾਰ ਬਣਾਏ ਗਏ ਹਨ। ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਜਾਰੀ ਰੱਖੋ।",
+        progressLabel: "ਮੌਜੂਦਾ ਪ੍ਰਗਤੀ:",
+        continueBtn: "ਸਿੱਖਣਾ ਜਾਰੀ ਰੱਖੋ",
+        challengeTitle: "⚡ ਸਿਫਾਰਸ਼ੀ ਚੁਣੌਤੀਆਂ",
+        challengeText: "ਤੁਹਾਡੇ ਆਖਰੀ ਪ੍ਰਸ਼ਨ-ਉੱਤਰ ਦੇ ਆਧਾਰ 'ਤੇ, ਇੱਥੇ ਕੁਝ ਅਭਿਆਸ ਖੇਤਰ ਹਨ:",
+        ch1: "ਬੀਜਗਣਿਤ ਅਭਿਆਸ ਸੈੱਟ",
+        ch2: "ਅੰਗਰੇਜ਼ੀ ਪਾਠ ਬੋਧ",
+        ch3: "ਵਿਗਿਆਨ: ਊਰਜਾ ਧਾਰਨਾਵਾਂ",
+        startBtn: "ਚੁਣੌਤੀ ਸ਼ੁਰੂ ਕਰੋ",
+        insightTitle: "📊 ਪ੍ਰਦਰਸ਼ਨ ਅੰਤਰਦ੍ਰਿਸ਼ਟੀ",
+        insightText: "ਤੁਸੀਂ ਗਣਿਤ ਵਿੱਚ ਸਭ ਤੋਂ ਮਜ਼ਬੂਤ ਹੋ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦਾਵਲੀ ਵਿੱਚ ਸੁਧਾਰ ਦੀ ਲੋੜ ਹੈ।",
+        tipText: "AI ਸੁਝਾਅ: ਰੋਜ਼ਾਨਾ 15 ਮਿੰਟ ਦੁਹਰਾਓ।",
+        reportBtn: "ਵੇਰਵਾ ਰਿਪੋਰਟ ਵੇਖੋ",
+        milestoneTitle: "🌟 ਅਗਲਾ ਮੀਲਪੱਥਰ",
+        milestoneText: "80% ਪੂਰਾ ਕਰੋ ਅਤੇ ਲੈਵਲ 3: ਅਡਵਾਂਸਡ ਲਰਨਰ ਅਨਲੌਕ ਕਰੋ 🎉"
+      }
+    };
+
+    function switchLanguage() {
+      const lang = document.getElementById("language").value;
+      const t = translations[lang];
+
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("personal-title").textContent = t.personalTitle;
+      document.getElementById("personal-text").textContent = t.personalText;
+      document.getElementById("progress-label").textContent = t.progressLabel;
+      document.getElementById("continue-btn").textContent = t.continueBtn;
+      document.getElementById("challenge-title").textContent = t.challengeTitle;
+      document.getElementById("challenge-text").textContent = t.challengeText;
+      document.getElementById("ch1").textContent = t.ch1;
+      document.getElementById("ch2").textContent = t.ch2;
+      document.getElementById("ch3").textContent = t.ch3;
+      document.getElementById("start-btn").textContent = t.startBtn;
+      document.getElementById("insight-title").textContent = t.insightTitle;
+      document.getElementById("insight-text").textContent = t.insightText;
+      document.getElementById("tip-text").textContent = t.tipText;
+      document.getElementById("report-btn").textContent = t.reportBtn;
+      document.getElementById("milestone-title").textContent = t.milestoneTitle;
+      document.getElementById("milestone-text").textContent = t.milestoneText;
+    }
+  </script>
+</body>
+</html>
+  
